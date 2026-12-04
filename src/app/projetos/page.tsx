@@ -5,7 +5,7 @@ import { portfolioProjects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "Projetos públicos de Alex Fagundes em inteligência artificial, Python, JavaScript, APIs REST e workflows.";
+  "Projetos públicos de Alex Fagundes em web design, QR Codes, inteligência artificial, Python, JavaScript, APIs REST e workflows.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Projetos",

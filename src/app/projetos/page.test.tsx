@@ -14,35 +14,38 @@ describe("ProjetosPage", () => {
     }
     expect(
       screen
-        .getAllByRole("link", { name: "Explorar repositório" })
+        .getAllByRole("link", { name: /Explorar repositório/ })
         .map((link) => link.getAttribute("href")),
     ).toEqual(portfolioProjects.map((project) => project.href));
   });
 
-  it("exibe os projetos Chanfana e WorkFlows com os links informados", () => {
+  it("exibe Dom Bosco e QR Code com os links informados", () => {
     // Act
     render(<ProjetosPage />);
 
     // Assert
-    expect(screen.queryByRole("heading", { name: "DomBosco" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Portfólio Dom Bosco" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Gerador de QR Code" })).toBeInTheDocument();
     expect(
       screen
-        .getAllByRole("link", { name: "Acessar projeto" })
+        .getAllByRole("link", { name: /Acessar projeto/ })
         .map((link) => link.getAttribute("href")),
     ).toEqual([
+      "https://portifolio-dombosco.vercel.app/",
       "https://chanfana-openapi-template.clubemobile.workers.dev/",
-      "https://chanfana-openapi-template.clubemobile.workers.dev/",
+      "https://workflows-starter-template.clubemobile.workers.dev/",
     ]);
-    expect(
-      screen
-        .getAllByRole("link", { name: "Explorar repositório" })
-        .map((link) => link.getAttribute("href")),
-    ).toContain("https://github.com/alexsandrofagundes/chanfana-openapi-template");
-    expect(
-      screen
-        .getAllByRole("link", { name: "Explorar repositório" })
-        .map((link) => link.getAttribute("href")),
-    ).toContain("https://github.com/alexsandrofagundes/workflows-starter-template");
+    const repositoryLinks = screen
+      .getAllByRole("link", { name: /Explorar repositório/ })
+      .map((link) => link.getAttribute("href"));
+    expect(repositoryLinks).toContain("https://github.com/alexsandrofagundes/portifolio-dombosco");
+    expect(repositoryLinks).toContain("https://github.com/alexsandrofagundes/qr-code");
+    expect(repositoryLinks).toContain(
+      "https://github.com/alexsandrofagundes/chanfana-openapi-template",
+    );
+    expect(repositoryLinks).toContain(
+      "https://github.com/alexsandrofagundes/workflows-starter-template",
+    );
   });
 
   it("distingue projetos públicos da experiência em sistemas corporativos", () => {

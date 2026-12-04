@@ -8,6 +8,21 @@ export type PortfolioProject = {
 
 export const portfolioProjects: readonly PortfolioProject[] = [
   {
+    name: "Portfólio Dom Bosco",
+    description:
+      "Projeto do workshop Seu Talento Tem Valor, com trabalhos de web design apresentados no Instituto Dom Bosco.",
+    language: "HTML",
+    href: "https://github.com/alexsandrofagundes/portifolio-dombosco",
+    projectHref: "https://portifolio-dombosco.vercel.app/",
+  },
+  {
+    name: "Gerador de QR Code",
+    description:
+      "Gera QR Codes a partir de texto ou URL, com opções de personalização, download e compartilhamento.",
+    language: "HTML",
+    href: "https://github.com/alexsandrofagundes/qr-code",
+  },
+  {
     name: "ebook-por-tras-dos-prompts",
     description: "Projeto de inteligência artificial com Pinecone, OpenAI e Python.",
     language: "Python",
