@@ -14,7 +14,9 @@ describe("Home", () => {
     // Assert
     expect(screen.getByRole("heading", { level: 1, name: site.name })).toBeInTheDocument();
     expect(screen.getByText(site.role)).toBeInTheDocument();
-    expect(screen.getByText(/C#.*\.NET.*Node\.js.*TypeScript/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/C#.*\.NET.*Node\.js.*TypeScript/, { selector: "p" }),
+    ).toBeInTheDocument();
   });
 
   it("mostra as experiências mais recentes e um link para a trajetória completa", () => {
@@ -60,7 +62,7 @@ describe("Home", () => {
       "href",
       "/stack",
     );
-    expect(screen.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Vamos conversar/ })).toHaveAttribute(
       "href",
       site.links.linkedin,
     );
@@ -77,13 +79,15 @@ describe("Home", () => {
     }
   });
 
-  it("lista as áreas de atuação", () => {
+  it("apresenta o diagrama animado de integração entre sistemas e domínios", () => {
     // Act
     render(<Home />);
 
     // Assert
-    const list = screen.getByRole("list", { name: /Experiência em diferentes domínios/ });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(site.sectors.length);
+    expect(
+      screen.getByRole("img", { name: "Integração entre sistemas e domínios" }),
+    ).toHaveAttribute("aria-describedby", "integration-diagram-description");
+    expect(screen.getByText(/APIs REST, C# e \.NET, Node\.js e TypeScript/)).toBeInTheDocument();
   });
 
   it("deriva os indicadores da trajetória profissional", () => {

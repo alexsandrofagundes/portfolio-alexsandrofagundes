@@ -62,8 +62,85 @@ body {
   mask-image: radial-gradient(ellipse at 70% 40%, black 30%, transparent 75%);
 }
 
+.integration-panel {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.integration-diagram {
+  overflow: visible;
+}
+
+.integration-connection {
+  fill: none;
+  stroke: var(--accent);
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+  stroke-opacity: 0.48;
+  stroke-width: 1;
+}
+
+.integration-node rect {
+  fill: var(--background);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.integration-node-title,
+.integration-center-title {
+  fill: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.integration-node-detail {
+  fill: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9px;
+  text-anchor: middle;
+}
+
+.integration-node-center rect {
+  fill: var(--background);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.integration-center-title {
+  font-size: 14px;
+}
+
+.integration-flow-dot {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: integration-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes integration-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
 .status-dot {
   box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .integration-flow-dot {
+    animation: none;
+  }
 }
 
 /* Âncoras não ficam escondidas atrás do cabeçalho fixo. */

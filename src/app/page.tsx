@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { ExternalLink } from "@/components/external-link";
+import { IntegrationDiagram } from "@/components/integration-diagram";
 import { site } from "@/config/site";
 import { portfolioProjects } from "@/content/projects";
 import { careerYears, currentExperience, profile } from "@/content/profile";
@@ -71,25 +72,7 @@ export default function Home() {
               </ExternalLink>
             </div>
           </div>
-          <figure className="border-border bg-surface/80 rounded-xl border p-6 sm:p-8">
-            <p className={eyebrow}>Experiência em diferentes domínios</p>
-            <ul
-              aria-label="Experiência em diferentes domínios"
-              className="mt-5 grid gap-3 sm:grid-cols-2"
-            >
-              {site.sectors.map((sector, index) => (
-                <li key={sector} className="border-border bg-background rounded-lg border p-4">
-                  <span className="text-accent font-mono text-xs">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="mt-2 block font-medium">{sector}</span>
-                </li>
-              ))}
-            </ul>
-            <figcaption className="text-muted border-border mt-5 border-t pt-4 font-mono text-xs">
-              Soluções corporativas, integrações e sistemas que precisam funcionar na prática.
-            </figcaption>
-          </figure>
+          <IntegrationDiagram />
         </div>
 
         <dl className="border-border bg-border mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border lg:grid-cols-4">
